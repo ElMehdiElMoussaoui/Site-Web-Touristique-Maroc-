@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maroc Oasis — Découvrez la Magie du Maroc</title>
+<meta name="description" content="Maroc Oasis vous emmène à la découverte des villes impériales, du désert du Sahara, des montagnes de l'Atlas et des côtes atlantiques du Maroc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar container">
+    <a href="#accueil" class="logo">
+      <span class="logo-icon">☾</span>
+      <span class="logo-text">Maroc <em>Oasis</em></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#accueil" class="nav-link active-link">Accueil</a></li>
+      <li><a href="#destinations" class="nav-link">Destinations</a></li>
+      <li><a href="#culture" class="nav-link">Culture</a></li>
+      <li><a href="#temoignages" class="nav-link">Témoignages</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn btn-primary nav-cta">Planifier mon voyage</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="accueil">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1489493887464-892be6d1daae?q=80&w=2070&auto=format&fit=crop" alt="Dunes dorées du désert du Sahara au Maroc">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content container">
+    <span class="eyebrow">Terre d'ocre, de mer et d'étoiles</span>
+    <h1>Découvrez la Magie du <span class="text-accent">Maroc</span></h1>
+    <p class="hero-subtitle">
+      Des ruelles safran de Marrakech aux dunes infinies de Merzouga, en passant par les sommets
+      enneigés de l'Atlas et les rivages sauvages de l'Atlantique — laissez-vous porter par un
+      pays où chaque virage raconte une histoire millénaire.
+    </p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn btn-primary btn-lg" id="heroCta">Explorer les destinations</a>
+      <a href="#culture" class="btn btn-outline btn-lg">Découvrir la culture</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">12</span>
+        <span class="stat-label">Villes d'exception</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">4.9</span>
+        <span class="stat-label">Note voyageurs</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">15k+</span>
+        <span class="stat-label">Voyageurs comblés</span>
+      </div>
+    </div>
+  </div>
+  <a href="#destinations" class="scroll-indicator" aria-label="Défiler vers le bas">
+    <span></span>
+  </a>
+</section>
+
+<!-- ===================== DESTINATIONS ===================== -->
+<section class="destinations" id="destinations">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow eyebrow-dark">Nos plus belles étapes</span>
+      <h2>Choisissez votre prochaine escapade</h2>
+      <p class="section-desc">
+        Du bleu profond de Chefchaouen aux vagues d'Essaouira, chaque destination marocaine
+        possède sa propre lumière. Filtrez par ambiance et trouvez celle qui vous appelle.
+      </p>
+    </div>
+
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrer les destinations">
+      <button class="filter-btn active" data-filter="tous">Tous</button>
+      <button class="filter-btn" data-filter="villes">Villes Impériales</button>
+      <button class="filter-btn" data-filter="desert">Désert</button>
+      <button class="filter-btn" data-filter="montagne">Montagne</button>
+      <button class="filter-btn" data-filter="cote">Côte</button>
+    </div>
+
+    <div class="destinations-grid" id="destinationsGrid">
+      <!-- Cards injected by JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">&times;</button>
+    <div class="modal-image">
+      <img id="modalImage" src="" alt="">
+      <span class="modal-tag" id="modalTag"></span>
+    </div>
+    <div class="modal-body">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDescription"></p>
+      <ul class="modal-info" id="modalInfoList"></ul>
+      <div class="modal-footer">
+        <span class="modal-price" id="modalPrice"></span>
+        <a href="#contact" class="btn btn-primary" id="modalCta">Réserver cette expérience</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CULTURE ===================== -->
+<section class="culture" id="culture">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow eyebrow-dark">L'âme du Maroc</span>
+      <h2>Un patrimoine vivant, transmis de génération en génération</h2>
+      <p class="section-desc">
+        Au Maroc, la culture ne se visite pas seulement : elle se goûte, se touche et s'admire
+        à chaque coin de rue, sur chaque table et derrière chaque porte sculptée.
+      </p>
+    </div>
+
+    <div class="culture-grid">
+      <article class="culture-card">
+        <div class="culture-image">
+          <img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?q=80&w=1974&auto=format&fit=crop" alt="Tajine marocain traditionnel et couscous servis sur une table">
+        </div>
+        <div class="culture-content">
+          <span class="culture-number">01</span>
+          <h3>Gastronomie</h3>
+          <p>
+            Couscous du vendredi mijoté pendant des heures, tajines aux épices envoûtantes,
+            pastilla sucrée-salée et thé à la menthe versé de haut : la cuisine marocaine est
+            un voyage sensoriel où chaque plat raconte une région, une saison, une famille.
+          </p>
+        </div>
+      </article>
+
+      <article class="culture-card">
+        <div class="culture-image">
+          <img src="https://images.unsplash.com/photo-1590274853856-f724b0743879?q=80&w=1974&auto=format&fit=crop" alt="Tapis berbères colorés et poteries artisanales marocaines">
+        </div>
+        <div class="culture-content">
+          <span class="culture-number">02</span>
+          <h3>Artisanat</h3>
+          <p>
+            Dans les souks de Fès et de Marrakech, les mains des artisans perpétuent des savoir-faire
+            ancestraux : tapis berbères tissés à la main, poteries émaillées de Safi, cuirs tannés
+            selon des méthodes vieilles de neuf siècles. Chaque objet porte une âme.
+          </p>
+        </div>
+      </article>
+
+      <article class="culture-card">
+        <div class="culture-image">
+          <img src="https://images.unsplash.com/photo-1517821362941-5c639129e7ea?q=80&w=2070&auto=format&fit=crop" alt="Architecture traditionnelle d'un riad marocain avec patio et zellige">
+        </div>
+        <div class="culture-content">
+          <span class="culture-number">03</span>
+          <h3>Architecture</h3>
+          <p>
+            Riads aux patios secrets ornés de zellige, mosquées à minarets élancés, portes
+            monumentales sculptées de motifs géométriques : l'architecture marocaine marie
+            l'intime et le monumental dans un jeu constant de lumière et d'ombre.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TÉMOIGNAGES ===================== -->
+<section class="testimonials" id="temoignages">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow eyebrow-dark">Ils sont revenus transformés</span>
+      <h2>Ce que disent nos voyageurs</h2>
+    </div>
+
+    <div class="testimonial-slider">
+      <button class="slider-arrow slider-prev" id="prevTestimonial" aria-label="Témoignage précédent">‹</button>
+
+      <div class="testimonial-track" id="testimonialTrack">
+        <!-- Slides injected by JavaScript -->
+      </div>
+
+      <button class="slider-arrow slider-next" id="nextTestimonial" aria-label="Témoignage suivant">›</button>
+    </div>
+
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT / NEWSLETTER ===================== -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-intro">
+      <span class="eyebrow eyebrow-dark">Restons en contact</span>
+      <h2>Prêt à écrire votre propre légende marocaine ?</h2>
+      <p>
+        Écrivez-nous vos envies de voyage ou inscrivez-vous à notre newsletter pour recevoir
+        nos meilleures adresses, itinéraires sur mesure et offres exclusives avant tout le monde.
+      </p>
+      <ul class="contact-details">
+        <li><strong>Adresse :</strong> 12 Rue des Oliviers, Guéliz, Marrakech</li>
+        <li><strong>Téléphone :</strong> +212 5 24 12 34 56</li>
+        <li><strong>Email :</strong> contact@maroc-oasis.ma</li>
+      </ul>
+    </div>
+
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fullName">Nom complet</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Votre nom">
+          <span class="form-error" id="errorFullName"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <input type="email" id="email" name="email" placeholder="vous@exemple.com">
+          <span class="form-error" id="errorEmail"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="destinationInterest">Destination qui vous intéresse</label>
+        <select id="destinationInterest" name="destinationInterest">
+          <option value="">Sélectionnez une option</option>
+          <option value="villes">Villes Impériales</option>
+          <option value="desert">Désert</option>
+          <option value="montagne">Montagne</option>
+          <option value="cote">Côte</option>
+          <option value="je-ne-sais-pas">Je ne sais pas encore</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Votre message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Parlez-nous de votre projet de voyage..."></textarea>
+        <span class="form-error" id="errorMessage"></span>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="newsletter" name="newsletter" checked>
+        <span>Je souhaite recevoir la newsletter Maroc Oasis</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Envoyer ma demande</button>
+
+      <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+        <strong>Merci !</strong> Votre message a bien été envoyé. Notre équipe vous répondra sous 24h.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#accueil" class="logo footer-logo">
+        <span class="logo-icon">☾</span>
+        <span class="logo-text">Maroc <em>Oasis</em></span>
+      </a>
+      <p>Votre agence locale pour un Maroc authentique, loin des sentiers battus.</p>
+      <div class="social-links">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">p</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">yt</a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#culture">Culture</a></li>
+        <li><a href="#temoignages">Témoignages</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#destinations">Marrakech</a></li>
+        <li><a href="#destinations">Chefchaouen</a></li>
+        <li><a href="#destinations">Merzouga</a></li>
+        <li><a href="#destinations">Essaouira</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="#contact">Nous contacter</a></li>
+        <li><a href="#contact">Conditions générales</a></li>
+        <li><a href="#contact">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom container">
+    <p>&copy; <span id="currentYear"></span> Maroc Oasis. Tous droits réservés.</p>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
